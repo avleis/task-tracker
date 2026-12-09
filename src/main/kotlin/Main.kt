@@ -1,61 +1,26 @@
 package org.example
 
+import org.jetbrains.annotations.TestOnly
 import java.time.LocalDate
 
 fun main() {
-    val task1 = Task(
-        id = 1,
-        title = "Finish Kotlin assignment 1",
-        description = "Implement task filtering and sorting",
-        status = Status.TODO,
-        priority = Priority.HIGH,
-        createdAt = LocalDate.now(),
-        dueDate = LocalDate.now().plusDays(3)
-    )
+    val today = LocalDate.now()
 
-    val task2 = Task(
-        id = 2,
-        title = "Finish Kotlin assignment 2",
-        description = "Implement task filtering and sorting",
-        status = Status.TODO,
-        priority = Priority.HIGH,
-        createdAt = LocalDate.now(),
-        dueDate = LocalDate.now().plusDays(3)
-    )
-
-    val task3 = Task(
-        id = 3,
-        title = "Finish Kotlin assignment 3",
-        description = "Implement task filtering and sorting",
-        status = Status.TODO,
-        priority = Priority.HIGH,
-        createdAt = LocalDate.now(),
-        dueDate = LocalDate.now().plusDays(3)
+    val tasks = listOf(
+        Task(1, "Купить молоко", "", Status.TODO, Priority.LOW, today, LocalDate.of(2026, 12, 5)),
+        Task(2, "Сдать лабу", "", Status.IN_PROGRESS, Priority.HIGH, today, LocalDate.of(2026, 12, 12)),
+        Task(3, "Прочитать главу", "", Status.TODO, Priority.MEDIUM, today, null),
+        Task(4, "Починить баг", "", Status.TODO, Priority.HIGH, today, LocalDate.of(2026, 12, 8)),
+        Task(5, "Написать README", "", Status.DONE, Priority.MEDIUM, today, LocalDate.of(2026, 12, 1)),
+        Task(6, "Записаться в зал", "", Status.TODO, Priority.LOW, today, null),
     )
 
     val inMemoryTaskRepository = InMemoryTaskRepository()
     val taskService = TaskService(inMemoryTaskRepository)
 
-    taskService.create(task1)
-    taskService.create(task2)
-    taskService.create(task3)
+    tasks.forEach { taskService.create(it) }
+
+    println(taskService.overdue(LocalDate.of(2026, 12, 10)))
 
     println(inMemoryTaskRepository.findAll())
-
-    taskService.delete(3)
-
-    println(inMemoryTaskRepository.findAll())
-
-    taskService.rename(1, "New Name for Task")
-
-    try {
-        taskService.rename(5, "Error task")
-    } catch (e: TaskNotFoundException) {
-        println(e.message)
-    }
-
-    println(inMemoryTaskRepository.findAll())
-
-    taskService.changeStatus(2, Status.IN_PROGRESS)
 }
-

@@ -1,5 +1,7 @@
 package org.example
 
+import java.time.LocalDate
+
 class TaskService(private val repository: TaskRepository) {
     fun create(task: Task) {
         repository.add(task)
@@ -22,8 +24,22 @@ class TaskService(private val repository: TaskRepository) {
         repository.delete(id)
     }
 
-    fun sortedWith(task: Task): List<Task> {
+    fun byStatus(status: Status): List<Task> = repository.findAll().filter { it.status == status }
 
+    fun byPriority(priority: Priority): List<Task> = repository.findAll().filter { it.priority == priority }
+
+    fun sorted(today: LocalDate): List<Task> =
+        repository.findAll().sortedWith(
+            compareByDescending<Task> { it.isOverdue(today) }
+                .thenByDescending { it.priority }
+                .thenBy(nullsLast()) { it.dueDate }
+        )
+
+    fun overdue(today: LocalDate): List<Task> = repository.findAll().filter { it.isOverdue(today) }
+
+    fun summary(): Map<Status, Int> {
+        val counts = repository.findAll().groupingBy { it.status }.eachCount()
+        return Status.entries.associateWith { counts[it] ?: 0 }
     }
 }
 
