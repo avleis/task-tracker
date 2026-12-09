@@ -1,3 +1,5 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
 plugins {
     kotlin("jvm") version "2.4.21"
 }
@@ -11,6 +13,16 @@ repositories {
 
 dependencies {
     testImplementation(kotlin("test"))
+}
+
+java {
+    targetCompatibility = JavaVersion.VERSION_26
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_26)
+    }
 }
 
 tasks.test {
