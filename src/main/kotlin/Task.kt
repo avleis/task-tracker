@@ -10,8 +10,8 @@ data class Task(
     var title: String,
     var description: String,
     var status: Status = Status.TODO,
-    val priority: Priority,
-    val createdAt: LocalDate,
+    val priority: Priority = Priority.LOW,
+    val createdAt: LocalDate = LocalDate.now(),
     var dueDate: LocalDate? = null)  {
 
     init {
