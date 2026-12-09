@@ -9,11 +9,14 @@ data class Task(
     val id: Int,
     var title: String,
     var description: String,
-    val status: Status,
+    var status: Status = Status.TODO,
     val priority: Priority,
     val createdAt: LocalDate,
     var dueDate: LocalDate? = null)  {
+
     init {
         require(title.isNotBlank())
     }
+
+    override fun toString(): String { return title }
 }
