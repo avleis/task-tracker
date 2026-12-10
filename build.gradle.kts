@@ -2,6 +2,7 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     kotlin("jvm") version "2.4.21"
+    application
 }
 
 group = "org.example"
@@ -16,16 +17,24 @@ dependencies {
     implementation(kotlin("reflect"))
 }
 
+application {
+    mainClass = "org.example.MainKt"
+}
+
 java {
-    targetCompatibility = JavaVersion.VERSION_26
+    targetCompatibility = JavaVersion.VERSION_25
 }
 
 kotlin {
     compilerOptions {
-        jvmTarget.set(JvmTarget.JVM_26)
+        jvmTarget.set(JvmTarget.JVM_25)
     }
 }
 
 tasks.test {
     useJUnitPlatform()
+}
+
+tasks.named<JavaExec>("run") {
+    standardInput = System.`in`
 }
