@@ -43,4 +43,4 @@ class TaskService(private val repository: TaskRepository) {
     }
 }
 
-class TaskNotFoundException(id: Int) : Exception("Task with $id not found")
+class TaskNotFoundException(id: Int) : Exception("Task with id($id) not found")
