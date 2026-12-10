@@ -1,6 +1,7 @@
 package org.example
 
 import java.time.LocalDate
+import java.time.format.DateTimeParseException
 
 val mainMenuOption = listOf(
     "Creat task",
@@ -44,7 +45,7 @@ fun main() {
                             // status = readStatus("Write status: "),
                             priority = readPriority("Write priority for the task: "),
                             // createdAt = readLocalDate("Write date: "),
-                            // dueDate = readLocalDate("Write date: ")
+                            dueDate = readLocalDate("Write date or no: ")
                         )
                     )
                 }
@@ -71,13 +72,20 @@ fun main() {
                 "Delete" -> {
                     val id: Int = readInteger("Write integer for id: ")
                     taskService.delete(id)
+                    println("Successful deletion of the task with ID: $id")
                 }
 
                 "Sort options" -> {
                     sortedMenu()
                 }
             }
-        } catch (e: Exception) {
+        } catch (e: TaskNotFoundException) {
+            println(e.message)
+        } catch (e: NumberFormatException) {
+            println(e.message)
+        } catch (e: IllegalArgumentException) {
+            println(e.message)
+        } catch (e: DateTimeParseException) {
             println(e.message)
         }
 
@@ -132,7 +140,13 @@ fun sortedMenu() {
                     }
                 }
             }
-        } catch (e: Exception) {
+        }  catch (e: TaskNotFoundException) {
+            println(e.message)
+        } catch (e: NumberFormatException) {
+            println(e.message)
+        } catch (e: IllegalArgumentException) {
+            println(e.message)
+        } catch (e: DateTimeParseException) {
             println(e.message)
         }
 

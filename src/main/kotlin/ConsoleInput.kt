@@ -1,6 +1,7 @@
 package org.example
 
 import java.time.LocalDate
+import java.time.format.DateTimeParseException
 import kotlin.system.exitProcess
 
 fun readText(prompt: String): String {
@@ -38,12 +39,15 @@ fun readPriority(prompt: String): Priority {
     }
 }
 
-fun readLocalDate(prompt: String): LocalDate {
+fun readLocalDate(prompt: String): LocalDate? {
     while (true) {
         val input = readText(prompt)
+
+        if (input.isEmpty() || input == "no") return null
+
         try {
             return LocalDate.parse(input)
-        } catch (e: IllegalArgumentException) {
+        } catch (e: DateTimeParseException) {
             println("Date must be a valid locale or you write with wrong format.")
         }
     }
