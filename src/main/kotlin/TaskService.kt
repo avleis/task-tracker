@@ -21,7 +21,9 @@ class TaskService(private val repository: TaskRepository) {
     }
 
     fun delete(id: Int) {
-        repository.delete(id)
+        if (!repository.delete(id)) {
+            throw TaskNotFoundException(id)
+        }
     }
 
     fun byStatus(status: Status): List<Task> = repository.findAll().filter { it.status == status }
@@ -43,4 +45,4 @@ class TaskService(private val repository: TaskRepository) {
     }
 }
 
-class TaskNotFoundException(id: Int) : Exception("Task with id($id) not found")
+class TaskNotFoundException(id: Int) : Exception("Task with ID: $id not found")
