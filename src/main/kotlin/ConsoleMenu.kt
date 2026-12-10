@@ -34,7 +34,7 @@ class ConsoleMenu(
                     else -> println("Invalid option.")
                 }
             } catch (e: NumberFormatException) {
-                println(e.message)
+                println("Option must be a number.")
             }
         }
     }

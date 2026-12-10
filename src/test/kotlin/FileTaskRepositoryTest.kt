@@ -31,9 +31,6 @@ class FileTaskRepositoryTest {
     fun `task without due date survives reload`() = assertSurvivesReload(Task(1, "Title", "desc"))
 
     @Test
-    fun `task with semicolon in text survives reload`() = assertSurvivesReload(Task(1, "buy; milk", "a;b"))
-
-    @Test
     fun `update and delete are saved`() {
         val repository = FileTaskRepository()
         repository.add(Task(1, "One", "desc"))

@@ -15,7 +15,7 @@ data class Task(
     var dueDate: LocalDate? = null)  {
 
     init {
-        require(title.isNotBlank())
+        require(title.isNotBlank()) { "Title must not be blank." }
     }
 
     fun isOverdue(today: LocalDate): Boolean =

@@ -15,7 +15,7 @@ fun readText(prompt: String): String {
 
 fun readInteger(prompt: String): Int =
     readText(prompt).replace(',', '.').toIntOrNull()
-        ?: throw IllegalArgumentException("Integer must be a number")
+        ?: throw IllegalArgumentException("Value must be an integer.")
 
 fun readStatus(prompt: String): Status {
     while (true) {
@@ -23,7 +23,7 @@ fun readStatus(prompt: String): Status {
         try {
             return Status.valueOf(input)
         } catch (e: IllegalArgumentException) {
-            println("Status must be a valid status.")
+            println("Status must be one of: ${Status.entries.joinToString()}.")
         }
     }
 }
@@ -34,7 +34,7 @@ fun readPriority(prompt: String): Priority {
         try {
             return Priority.valueOf(input)
         } catch (e: IllegalArgumentException) {
-            println("Status must be a valid status.")
+            println("Priority must be one of: ${Priority.entries.joinToString()}.")
         }
     }
 }
@@ -48,7 +48,7 @@ fun readLocalDate(prompt: String): LocalDate? {
         try {
             return LocalDate.parse(input)
         } catch (e: DateTimeParseException) {
-            println("Date must be a valid locale or you write with wrong format.")
+            println("Date must be valid and in the format YYYY-MM-DD, or \"no\".")
         }
     }
 }

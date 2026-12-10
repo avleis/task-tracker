@@ -4,7 +4,7 @@ import java.time.LocalDate
 import java.time.format.DateTimeParseException
 
 val mainMenuOption = listOf(
-    "Creat task",
+    "Create task",
     "Show tasks",
     "Change Status",
     "Rename",
@@ -17,7 +17,7 @@ val sortMenuOption = listOf(
     "By status",
     "By priority",
     "Overdue",
-    "Summery"
+    "Summary"
 )
 
 val inMemoryTaskRepository = FileTaskRepository()
@@ -36,7 +36,7 @@ fun main() {
 
         try {
             when (input) {
-                "Creat task" -> {
+                "Create task" -> {
                     taskService.create(
                         Task(
                             id = readInteger("Write integer for id: "),
@@ -133,7 +133,7 @@ fun sortedMenu() {
                     }
                 }
 
-                "Summery" -> {
+                "Summary" -> {
                     val tasks = taskService.summary()
                     tasks.entries.forEachIndexed { index, entry ->
                         println("${index + 1}. ${entry.key} - ${entry.value}")
