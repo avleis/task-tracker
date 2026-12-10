@@ -4,11 +4,11 @@ import java.time.LocalDate
 
 class TaskService(private val repository: TaskRepository) {
     fun create(task: Task) {
-        if (repository.findById(task.id) == null) {
-            repository.add(task)
-            repository.update(task)
+        if (repository.findById(task.id) != null) {
+            throw TaskAlreadyExistsException(task.id)
         }
-        throw TaskAlreadyExistsException(task.id)
+        repository.add(task)
+        repository.update(task)
     }
 
     fun changeStatus(id: Int, newStatus: Status) {

@@ -81,6 +81,8 @@ fun main() {
             }
         } catch (e: TaskNotFoundException) {
             println(e.message)
+        } catch (e: TaskAlreadyExistsException) {
+            println(e.message)
         } catch (e: NumberFormatException) {
             println(e.message)
         } catch (e: IllegalArgumentException) {
