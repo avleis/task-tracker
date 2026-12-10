@@ -4,8 +4,11 @@ import java.time.LocalDate
 
 class TaskService(private val repository: TaskRepository) {
     fun create(task: Task) {
-        repository.add(task)
-        repository.update(task)
+        if (repository.findById(task.id) == null) {
+            repository.add(task)
+            repository.update(task)
+        }
+        throw TaskAlreadyExistsException(task.id)
     }
 
     fun changeStatus(id: Int, newStatus: Status) {
@@ -44,5 +47,3 @@ class TaskService(private val repository: TaskRepository) {
         return Status.entries.associateWith { counts[it] ?: 0 }
     }
 }
-
-class TaskNotFoundException(id: Int) : Exception("Task with ID: $id not found")

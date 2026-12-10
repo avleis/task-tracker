@@ -33,6 +33,8 @@ kotlin {
 
 tasks.test {
     useJUnitPlatform()
+    // FileTaskRepository writes Tasks.txt to the working directory: keep tests away from the real one
+    workingDir = temporaryDir
 }
 
 tasks.named<JavaExec>("run") {
