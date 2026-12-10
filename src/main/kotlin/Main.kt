@@ -3,7 +3,8 @@ package org.example
 import java.time.LocalDate
 
 val mainMenuOption = listOf(
-    "Creat Task",
+    "Creat task",
+    "Show tasks",
     "Change Status",
     "Rename",
     "Delete",
@@ -11,7 +12,7 @@ val mainMenuOption = listOf(
 )
 
 val sortMenuOption = listOf(
-    "Sorted",
+    "Show",
     "By status",
     "By priority",
     "Overdue",
@@ -34,21 +35,42 @@ fun main() {
 
         try {
             when (input) {
-                "Creat Task" -> {
-                    println("1")
+                "Creat task" -> {
+                    taskService.create(
+                        Task(
+                            id = readInteger("Write integer for id: "),
+                            title = readText("Write title for the task: "),
+                            description = readText("Write description for the task: "),
+                            // status = readStatus("Write status: "),
+                            priority = readPriority("Write priority for the task: "),
+                            // createdAt = readLocalDate("Write date: "),
+                            // dueDate = readLocalDate("Write date: ")
+                        )
+                    )
+                }
 
+                "Show tasks" -> {
+                    val sorted = taskService.sorted((LocalDate.now()))
+                    sorted.forEachIndexed { index, item ->
+                        println("${index + 1}. ${item.title} - ${item.description} (${item.priority}) Date: ${item.createdAt}")
+                    }
                 }
 
                 "Change Status" -> {
-                    println("2")
+                    val id: Int = readInteger("Write integer for id: ")
+                    val status = readStatus("Write status for the task with $id: ")
+                    taskService.changeStatus(id, status)
                 }
 
                 "Rename" -> {
-                    println("3")
+                    val id: Int = readInteger("Write integer for id: ")
+                    val title = readText("Write new title for the task with $id: ")
+                    taskService.rename(id, title)
                 }
 
                 "Delete" -> {
-                    println("4")
+                    val id: Int = readInteger("Write integer for id: ")
+                    taskService.delete(id)
                 }
 
                 "Sort options" -> {
@@ -75,24 +97,39 @@ fun sortedMenu() {
 
         try {
             when (input) {
-                "Sorted" -> {
-                    println("1")
+                "Show" -> {
+                    val tasks = taskService.sorted((LocalDate.now()))
+                    tasks.forEachIndexed { index, item ->
+                        println("${index + 1}. ${item.title} - ${item.description} - ${item.status}. Date: ${item.createdAt}")
+                    }
                 }
 
                 "By status" -> {
-                    println("2")
+                    val tasks = taskService.byStatus(readStatus("Sorting status: "))
+                    tasks.forEachIndexed { index, item ->
+                        println("${index + 1}. ${item.title} - ${item.status}. Date: ${item.createdAt}")
+                    }
                 }
 
                 "By priority" -> {
-                    println("3")
+                    val tasks = taskService.byPriority(readPriority("Sorting priority: "))
+                    tasks.forEachIndexed { index, item ->
+                        println("${index + 1}. ${item.title} - ${item.priority}. Date: ${item.createdAt}")
+                    }
                 }
 
                 "Overdue" -> {
-                    println("4")
+                    val tasks = taskService.overdue(LocalDate.now())
+                    tasks.forEachIndexed { index, item ->
+                        println("${index + 1}. ${item.title}. Created at: ${item.createdAt}, Overdue: ${item.dueDate}")
+                    }
                 }
 
                 "Summery" -> {
-                    println("5")
+                    val tasks = taskService.summary()
+                    tasks.entries.forEachIndexed { index, entry ->
+                        println("${index + 1}. ${entry.key} - ${entry.value}")
+                    }
                 }
             }
         } catch (e: Exception) {
