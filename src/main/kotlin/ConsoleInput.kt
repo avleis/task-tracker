@@ -1,6 +1,6 @@
 package org.example
 
-import java.math.BigDecimal
+import java.time.LocalDate
 import kotlin.system.exitProcess
 
 fun readText(prompt: String): String {
@@ -12,9 +12,42 @@ fun readText(prompt: String): String {
     }
 }
 
-fun readAmount(): BigDecimal =
-    readText("Amount: ").replace(',', '.').toBigDecimalOrNull()
-        ?: throw IllegalArgumentException("Amount must be a number")
+fun readInteger(prompt: String): Int =
+    readText(prompt).replace(',', '.').toIntOrNull()
+        ?: throw IllegalArgumentException("Integer must be a number")
+
+fun readStatus(prompt: String): Status {
+    while (true) {
+            val input = readText(prompt)
+        try {
+            return Status.valueOf(input)
+        } catch (e: IllegalArgumentException) {
+            println("Status must be a valid status.")
+        }
+    }
+}
+
+fun readPriority(prompt: String): Priority {
+    while (true) {
+        val input = readText(prompt)
+        try {
+            return Priority.valueOf(input)
+        } catch (e: IllegalArgumentException) {
+            println("Status must be a valid status.")
+        }
+    }
+}
+
+fun readLocalDate(prompt: String): LocalDate {
+    while (true) {
+        val input = readText(prompt)
+        try {
+            return LocalDate.parse(input)
+        } catch (e: IllegalArgumentException) {
+            println("Date must be a valid locale or you write with wrong format.")
+        }
+    }
+}
 
 fun readLineOrExit(): String =
     readlnOrNull() ?: run {
