@@ -9,7 +9,7 @@ val mainMenuOption = listOf(
     "Change Status",
     "Rename",
     "Delete",
-    "Sort options"
+    "Filters"
 )
 
 val sortMenuOption = listOf(
@@ -53,7 +53,10 @@ fun main() {
                 "Show tasks" -> {
                     val sorted = taskService.sorted((LocalDate.now()))
                     sorted.forEachIndexed { index, item ->
-                        println("${index + 1}. ${item.title} - ${item.description} (${item.priority}) Date: ${item.createdAt}")
+                        println("${index + 1}. ${item.title}\n" +
+                                "ID: ${item.id}. Description: ${item.description}.\n" +
+                                "Priority: ${item.priority} Status: ${item.status}.\n" +
+                                "Created at: ${item.createdAt}  Due: ${item.dueDate?.toString() ?: "Indefinite"}\n")
                     }
                 }
 
@@ -75,7 +78,7 @@ fun main() {
                     println("Successful deletion of the task with ID: $id")
                 }
 
-                "Sort options" -> {
+                "Filters" -> {
                     sortedMenu()
                 }
             }
@@ -110,28 +113,31 @@ fun sortedMenu() {
                 "Show" -> {
                     val tasks = taskService.sorted((LocalDate.now()))
                     tasks.forEachIndexed { index, item ->
-                        println("${index + 1}. ${item.title} - ${item.description} - ${item.status}. Date: ${item.createdAt}")
+                        println("${index + 1}. ${item.title}\n" +
+                                "ID: ${item.id}. Description: ${item.description}.\n" +
+                                "Priority: ${item.priority} Status: ${item.status}.\n" +
+                                "Created at: ${item.createdAt}  Due: ${item.dueDate?.toString() ?: "Indefinite"}\n")
                     }
                 }
 
                 "By status" -> {
                     val tasks = taskService.byStatus(readStatus("Sorting status: "))
                     tasks.forEachIndexed { index, item ->
-                        println("${index + 1}. ${item.title} - ${item.status}. Date: ${item.createdAt}")
+                        println("${index + 1}. ${item.title} - ${item.status}. Due: ${item.dueDate?.toString() ?: "Indefinite"}")
                     }
                 }
 
                 "By priority" -> {
                     val tasks = taskService.byPriority(readPriority("Sorting priority: "))
                     tasks.forEachIndexed { index, item ->
-                        println("${index + 1}. ${item.title} - ${item.priority}. Date: ${item.createdAt}")
+                        println("${index + 1}. ${item.title} - ${item.priority}. Due: ${item.dueDate?.toString() ?: "Indefinite"}")
                     }
                 }
 
                 "Overdue" -> {
                     val tasks = taskService.overdue(LocalDate.now())
                     tasks.forEachIndexed { index, item ->
-                        println("${index + 1}. ${item.title}. Created at: ${item.createdAt}, Overdue: ${item.dueDate}")
+                        println("${index + 1}. ${item.title}. Created at: ${item.createdAt}, Due: ${item.dueDate?.toString() ?: "Indefinite"}")
                     }
                 }
 
