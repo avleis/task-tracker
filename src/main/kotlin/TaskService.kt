@@ -3,12 +3,7 @@ package org.example
 import java.time.LocalDate
 
 class TaskService(private val repository: TaskRepository) {
-    fun create(task: Task) : Task  {
-        if (repository.findById(task.id) != null) {
-            throw TaskAlreadyExistsException(task.id)
-        }
-        return repository.add(task)
-    }
+    fun create(task: Task) : Task  =repository.add(task)
 
     fun changeStatus(id: Int, newStatus: Status) {
         val existing = repository.findById(id) ?: throw TaskNotFoundException(id)

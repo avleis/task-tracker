@@ -20,8 +20,8 @@ val sortMenuOption = listOf(
     "Summary"
 )
 
-val inMemoryTaskRepository = FileTaskRepository()
-val taskService = TaskService(inMemoryTaskRepository)
+val fileTaskRepository = FileTaskRepository()
+val taskService = TaskService(fileTaskRepository)
 
 fun main() {
     val mainMenu = ConsoleMenu("───── Task Manager ─────", mainMenuOption)
@@ -85,8 +85,6 @@ fun main() {
             }
         } catch (e: TaskNotFoundException) {
             println(e.message)
-        } catch (e: TaskAlreadyExistsException) {
-            println(e.message)
         } catch (e: NumberFormatException) {
             println(e.message)
         } catch (e: IllegalArgumentException) {
@@ -100,7 +98,7 @@ fun main() {
 }
 
 fun sortedMenu() {
-    val sortMenu = ConsoleMenu("───── Sort Options ─────", sortMenuOption, "Back")
+    val sortMenu = ConsoleMenu("──────── Filters ────────", sortMenuOption, "Back")
 
     while (true)
     {

@@ -15,7 +15,7 @@ A console task manager written in Kotlin. Tasks are managed through a text menu 
 
 ## Features
 
-- Create, rename and delete tasks
+- Create, rename and delete tasks; IDs are assigned automatically
 - Change a task's status: `TODO`, `IN_PROGRESS`, `DONE`
 - Set a priority (`LOW`, `MEDIUM`, `HIGH`) and an optional due date
 - List tasks with overdue ones first, then by priority, then by nearest due date
@@ -59,7 +59,7 @@ Enter the number of a menu option and follow the prompts:
 3 - Change Status
 4 - Rename
 5 - Delete
-6 - Sort options
+6 - Filters
 0 - Exit
 ────────────────────────
 Choose option:
@@ -68,22 +68,24 @@ Choose option:
 Creating a task:
 
 ```text
-Write integer for id: 1
 Write title for the task: Buy milk
 Write description for the task: Two bottles
 Write priority for the task: HIGH
 Write date or no: 2026-12-31
+Done! Created task with ID: 1
 ```
 
 | Field | Accepted values |
 |-------|-----------------|
-| ID | A unique integer |
+| ID | Assigned automatically on creation; you enter it to change the status, rename or delete a task |
 | Title, description | Any non-empty text without `;` |
 | Priority | `LOW`, `MEDIUM`, `HIGH` (uppercase) |
 | Status | `TODO`, `IN_PROGRESS`, `DONE` (uppercase); new tasks start as `TODO` |
 | Due date | `YYYY-MM-DD`, or `no` for none |
 
-**Sort options** opens a submenu with the sorted list (`Show`), the filters (`By status`, `By priority`, `Overdue`) and the status counts (`Summary`).
+**Show tasks** lists every task with its ID, description, priority, status, creation date and due date.
+
+**Filters** opens a submenu with the sorted list (`Show`), the filters (`By status`, `By priority`, `Overdue`) and the status counts (`Summary`).
 
 A task is overdue when its due date has passed and its status is not `DONE`.
 
@@ -98,7 +100,7 @@ id;title;description;status;priority;createdAt;dueDate
 1;Buy milk;Two bottles;TODO;HIGH;2026-12-10;2026-12-31
 ```
 
-`dueDate` is empty when the task has none. Lines that cannot be read are skipped with a warning at startup and are removed the next time tasks are saved.
+`dueDate` is empty when the task has none. A new task gets the next ID after the largest one in the file. Lines that cannot be read are skipped with a warning at startup and are removed the next time tasks are saved.
 
 ## Project structure
 
@@ -128,4 +130,3 @@ The tests run in a temporary directory and do not touch your `Tasks.txt`. Run th
 ## Known limitations
 
 - Titles and descriptions must not contain `;`, because it separates fields in `Tasks.txt`. A task that contains it is lost after a restart.
-- Task lists do not show IDs, so you need to remember them or look them up in `Tasks.txt`.
