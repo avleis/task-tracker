@@ -7,7 +7,7 @@ import kotlin.reflect.full.primaryConstructor
 import java.time.LocalDate
 
 interface TaskRepository {
-    fun add(task: Task)
+    fun add(task: Task): Task
     fun findById(id: Int): Task?
     fun findAll(): List<Task>
     fun update(task: Task)
@@ -16,8 +16,13 @@ interface TaskRepository {
 
 class InMemoryTaskRepository : TaskRepository {
     private val tasks = mutableMapOf<Int, Task>()
+    private var nextId = 1
 
-    override fun add(task: Task) { tasks[task.id] = task }
+    override fun add(task: Task): Task {
+        val saved = task.copy(id = nextId++)
+        tasks[saved.id] = saved
+        return saved
+    }
 
     override fun findById(id: Int): Task? = tasks[id]
 
@@ -38,8 +43,10 @@ class InMemoryTaskRepository : TaskRepository {
 class FileTaskRepository () : TaskRepository {
     private val filePath: String = "Tasks.txt"
     private val delimiter: String = ";"
-    private val tasks = mutableMapOf<Int, Task>()
     private val file = File(filePath)
+
+    private val tasks = mutableMapOf<Int, Task>()
+    private var nextId = 1
 
     private fun parseTask(line: String): Task? {
         return try {
@@ -89,9 +96,15 @@ class FileTaskRepository () : TaskRepository {
 
     init {
         loadFromFile()
+        nextId = (tasks.keys.maxOrNull() ?: 0) + 1
     }
 
-    override fun add(task: Task) { tasks[task.id] = task; saveToFile() }
+    override fun add(task: Task): Task {
+        val saved = task.copy(id = nextId++)
+        tasks[saved.id] = saved
+        saveToFile()
+        return saved
+    }
 
     override fun findById(id: Int): Task? = tasks[id]
 

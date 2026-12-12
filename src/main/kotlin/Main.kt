@@ -24,7 +24,6 @@ val inMemoryTaskRepository = FileTaskRepository()
 val taskService = TaskService(inMemoryTaskRepository)
 
 fun main() {
-    val today = LocalDate.now()
     val mainMenu = ConsoleMenu("───── Task Manager ─────", mainMenuOption)
 
     while (true) {
@@ -37,9 +36,9 @@ fun main() {
         try {
             when (input) {
                 "Create task" -> {
-                    taskService.create(
+                    val newTask = taskService.create(
                         Task(
-                            id = readInteger("Write integer for id: "),
+                            id = 0,
                             title = readText("Write title for the task: "),
                             description = readText("Write description for the task: "),
                             // status = readStatus("Write status: "),
@@ -48,6 +47,8 @@ fun main() {
                             dueDate = readLocalDate("Write date or no: ")
                         )
                     )
+
+                    println("Done! Created task with ID: ${newTask.id}")
                 }
 
                 "Show tasks" -> {
